@@ -26,7 +26,7 @@ so the tested list can grow.
 
 ## Pull requests
 
-1. Fork the repo and branch from `direct-mode-macos-fix`.
+1. Fork the repo and branch from `main`.
 2. Keep changes small and focused on one problem.
 3. Build and run the checks on a Mac:
 

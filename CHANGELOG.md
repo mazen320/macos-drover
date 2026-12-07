@@ -1,6 +1,6 @@
 # Changelog
 
-## direct-mode-macos-fix (based on upstream v0.1.13)
+## Direct mode fixes (based on upstream v0.1.13)
 
 - Add camera and microphone usage descriptions to the launcher so macOS does
   not terminate the Discord renderer when a call starts.
