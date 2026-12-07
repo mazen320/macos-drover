@@ -1,5 +1,10 @@
 # Discord Drover for macOS
 
+> **Fork note:** this fork fixes Direct mode voice calls on macOS (crash when
+> joining a call, "No Route", and a Krisp startup crash). See
+> [DIRECT-MODE-FIX.md](DIRECT-MODE-FIX.md). Upstream:
+> [hosxam/discord-drover-macos](https://github.com/hosxam/discord-drover-macos).
+
 A native macOS port of the behavior in
 [hdrover/discord-drover](https://github.com/hdrover/discord-drover).
 The referenced Windows program is a process-local Discord network shim, not a

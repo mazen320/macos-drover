@@ -303,12 +303,29 @@ enum DroverRuntime {
         try fileManager.createDirectory(at: managedRoot, withIntermediateDirectories: true)
         let managedApplication = managedRoot.appendingPathComponent(sourceApplication.lastPathComponent, isDirectory: true)
         let marker = managedRoot.appendingPathComponent(sourceApplication.lastPathComponent + ".source-version")
-        let sourceVersion = versionMarker(for: sourceApplication)
+        var runtime = sourceApplication
+        if fileManager.fileExists(atPath: sourceApplication.appendingPathComponent("Contents/Resources/launcher.conf").path) {
+            let channels = ["com.hnc.Discord": "discord", "com.hnc.DiscordPTB": "discordptb", "com.hnc.DiscordCanary": "discordcanary"]
+            guard let launcher = Bundle(url: sourceApplication),
+                  let identifier = launcher.bundleIdentifier,
+                  let channel = channels[identifier],
+                  let version = launcher.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
+                  version.range(of: #"^[0-9]+\.[0-9]+\.[0-9]+$"#, options: .regularExpression) != nil
+            else { throw DroverError.message("Cannot identify this Discord launcher.") }
+            runtime = supportDirectory.deletingLastPathComponent()
+                .appendingPathComponent(channel)
+                .appendingPathComponent("app-" + version)
+                .appendingPathComponent(sourceApplication.lastPathComponent)
+            guard Bundle(url: runtime)?.bundleIdentifier == identifier,
+                  fileManager.fileExists(atPath: runtime.appendingPathComponent("Contents/Resources/app.asar").path)
+            else { throw DroverError.message("Open Discord normally once to install its runtime, then quit and retry.") }
+        }
+        let sourceVersion = runtime.path + "|" + versionMarker(for: runtime)
         let installedVersion = try? String(contentsOf: marker, encoding: .utf8)
 
         if installedVersion != sourceVersion || !fileManager.fileExists(atPath: managedApplication.path) {
             try? fileManager.removeItem(at: managedApplication)
-            try fileManager.copyItem(at: sourceApplication, to: managedApplication)
+            try fileManager.copyItem(at: runtime, to: managedApplication)
             try resignForInjection(managedApplication)
             try sourceVersion.write(to: marker, atomically: true, encoding: .utf8)
         }
