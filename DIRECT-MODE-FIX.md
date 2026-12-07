@@ -51,8 +51,8 @@ unavailable while it is applied.
 ## Build
 
 ```sh
-git clone <this repo>
-cd discord-drover-direct
+git clone https://github.com/mazen320/macos-drover.git
+cd macos-drover
 bash Scripts/build-app.sh
 ```
 
